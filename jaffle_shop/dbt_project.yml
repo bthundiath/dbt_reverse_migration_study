@@ -36,6 +36,8 @@ seeds:
       +alias: customers
     raw_orders:
       +alias: orders
+    raw_payments:
+      +alias: payments
 
 models:
   jaffle_shop:
