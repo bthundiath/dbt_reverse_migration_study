@@ -1,6 +1,10 @@
 sources:
   - name: jaffle_shop
+    description: A clone of postgres application database
     schema: raw
     tables:
       - name: customers
+        description: The raw customers table in the jaffle_shop schema
+
       - name: orders
+        description: The raw orders table in the jaffle_shop schema

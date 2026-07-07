@@ -1,18 +1,23 @@
 models:
   - name: stg_jaffle_shop__customers
+    description: "This is the staging model for the customers table in the jaffle_shop schema. The grain is one customer per row. This model is used to clean and prepare the raw customer data for further analysis."
     columns:
       - name: customer_id
+        description: the primary key for customers.
         data_tests:
           - unique
           - not_null
 
   - name: stg_jaffle_shop__orders
+    description: "This is the staging model for the orders table in the jaffle_shop schema. The grain is one order per row. This model is used to clean and prepare the raw order data for further analysis."
     columns:
       - name: order_id
+        description: the primary key for orders
         data_tests:
           - unique
           - not_null
       - name: status
+        description: "{{ doc('order_status')}}"
         data_tests:
           - accepted_values:
               arguments:
@@ -23,6 +28,7 @@ models:
                   - placed
                   - return_pending
       - name: customer_id
+        dbtdescription: Foreign key to stg_customers.customer_id
         data_tests:
           - relationships:
               arguments:
