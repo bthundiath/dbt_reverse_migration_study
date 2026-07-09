@@ -6,8 +6,8 @@ with customers as (
 
     select
         customer_id,
-        first_name,
-        last_name
+        customer_first_name,
+        customer_last_name
     from {{ ref('stg_jaffle_shop__customers') }}
 
 ),
@@ -37,8 +37,8 @@ final as (
 
     select
         customers.customer_id,
-        customers.first_name,
-        customers.last_name,
+        customers.customer_first_name,
+        customers.customer_last_name,
         customer_orders.first_order_date,
         customer_orders.most_recent_order_date,
         coalesce(customer_orders.number_of_orders, 0) as number_of_orders,

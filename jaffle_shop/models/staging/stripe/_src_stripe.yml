@@ -1,5 +1,6 @@
 sources:
   - name: stripe
+    database: postgres
     schema: raw
     tables:
       - name: payments

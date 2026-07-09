@@ -1,8 +1,19 @@
 
-
+with raw as 
+(
 select
-        id as customer_id,
+        id,
         first_name,
         last_name
 
     from {{ source('jaffle_shop', 'customers') }}
+)
+,transformed as 
+(
+     select 
+        id as customer_id, 
+        first_name as customer_first_name, 
+        last_name as customer_last_name
+    from raw
+)
+select * from transformed

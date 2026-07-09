@@ -1,0 +1,12 @@
+functions:
+  - name: safe_divide       # required
+    description: My UDF that safely divides two numbers, returning 0 if the denominator is 0.  # required
+    arguments:                  # optional
+      - name: numerator          # required if arguments is specified
+        data_type: integer       # required if arguments is specified
+        default_value: 0    # optional, available in Snowflake and Postgres
+      - name: denominator          # required if arguments is specified
+        data_type: integer       # required if arguments is specified
+        default_value: 1    # optional, available in Snowflake and Postgres
+    returns:                    # required
+      data_type: integer  

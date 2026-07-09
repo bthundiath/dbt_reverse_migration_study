@@ -1,8 +1,21 @@
+WITH raw
+as
+(
+        select
+                id,
+                user_id,
+                order_date,
+                status
 
-select
-        id as order_id,
-        user_id as customer_id,
-        order_date,
-        status
-
-from {{ source('jaffle_shop', 'orders') }}
+        from {{ source('jaffle_shop', 'orders') }}
+),
+tranformed as
+(
+        select 
+        id as order_id, 
+        user_id as customer_id, 
+        order_date as order_placed_at, 
+        status as order_status
+        from raw
+)      
+select * from tranformed 
